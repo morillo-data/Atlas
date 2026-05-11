@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 600" role="img" aria-labelledby="title desc">
+  <title id="title">ATLAS Architecture</title>
+  <desc id="desc">Three-tier architecture: Telegram client at the top, Cloud Run Python application in the middle with the dispatcher pattern, and three external services at the bottom (Google Sheets, Anthropic Vision API, GCP Secret Manager).</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <style>
+      .t  { font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+      .ts { font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: 12px; fill: #5f5e5a; }
+      .th { font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #2c2c2a; }
+      .arr { stroke: #888780; stroke-width: 1.5px; fill: none; }
+      .c-gray rect    { fill: #F1EFE8; stroke: #5F5E5A; }
+      .c-blue rect    { fill: #E6F1FB; stroke: #185FA5; }
+      .c-purple rect  { fill: #EEEDFE; stroke: #534AB7; }
+      .c-teal rect    { fill: #E1F5EE; stroke: #0F6E56; }
+      .c-coral rect   { fill: #FAECE7; stroke: #993C1D; }
+      .c-amber rect   { fill: #FAEEDA; stroke: #854F0B; }
+      .c-green rect   { fill: #EAF3DE; stroke: #3B6D11; }
+      .c-gray   .th, .c-gray   .ts { fill: #2C2C2A; }
+      .c-blue   .th, .c-blue   .ts { fill: #042C53; }
+      .c-purple .th, .c-purple .ts { fill: #26215C; }
+      .c-teal   .th, .c-teal   .ts { fill: #04342C; }
+      .c-coral  .th, .c-coral  .ts { fill: #4A1B0C; }
+      .c-amber  .th, .c-amber  .ts { fill: #412402; }
+      .c-green  .th, .c-green  .ts { fill: #173404; }
+      @media (prefers-color-scheme: dark) {
+        .t  { fill: #c2c0b6; }
+        .ts { fill: #888780; }
+        .th { fill: #c2c0b6; }
+        .arr { stroke: #5f5e5a; }
+        .c-gray   rect { fill: #444441; stroke: #B4B2A9; }
+        .c-blue   rect { fill: #0C447C; stroke: #85B7EB; }
+        .c-purple rect { fill: #3C3489; stroke: #AFA9EC; }
+        .c-teal   rect { fill: #085041; stroke: #5DCAA5; }
+        .c-coral  rect { fill: #712B13; stroke: #F0997B; }
+        .c-amber  rect { fill: #633806; stroke: #EF9F27; }
+        .c-green  rect { fill: #27500A; stroke: #97C459; }
+        .c-gray   .th, .c-gray   .ts { fill: #D3D1C7; }
+        .c-blue   .th, .c-blue   .ts { fill: #B5D4F4; }
+        .c-purple .th, .c-purple .ts { fill: #CECBF6; }
+        .c-teal   .th, .c-teal   .ts { fill: #9FE1CB; }
+        .c-coral  .th, .c-coral  .ts { fill: #F5C4B3; }
+        .c-amber  .th, .c-amber  .ts { fill: #FAC775; }
+        .c-green  .th, .c-green  .ts { fill: #C0DD97; }
+      }
+    </style>
+  </defs>
+
+  <!-- CLIENT TIER -->
+  <g class="c-gray">
+    <rect x="40" y="30" width="600" height="70" rx="12" stroke-width="0.5"/>
+    <text class="th" x="340" y="60" text-anchor="middle" dominant-baseline="central">Client · Telegram bot</text>
+    <text class="ts" x="340" y="80" text-anchor="middle" dominant-baseline="central">2 authorized users · text + photo input</text>
+  </g>
+
+  <line x1="340" y1="100" x2="340" y2="138" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- APP TIER container -->
+  <g class="c-purple">
+    <rect x="40" y="140" width="600" height="240" rx="20" stroke-width="0.5"/>
+    <text class="th" x="340" y="166" text-anchor="middle" dominant-baseline="central">Application · Cloud Run (Python 3.11)</text>
+  </g>
+
+  <!-- bot/main.py -->
+  <g class="c-blue">
+    <rect x="56" y="190" width="276" height="56" rx="8" stroke-width="0.5"/>
+    <text class="th" x="194" y="210" text-anchor="middle" dominant-baseline="central">bot/main.py</text>
+    <text class="ts" x="194" y="230" text-anchor="middle" dominant-baseline="central">Telegram handler · parser · auth</text>
+  </g>
+
+  <!-- atlas/db.py -->
+  <g class="c-blue">
+    <rect x="348" y="190" width="276" height="56" rx="8" stroke-width="0.5"/>
+    <text class="th" x="486" y="210" text-anchor="middle" dominant-baseline="central">atlas/db.py</text>
+    <text class="ts" x="486" y="230" text-anchor="middle" dominant-baseline="central">Dispatcher · sheets-first backend</text>
+  </g>
+
+  <line x1="332" y1="218" x2="346" y2="218" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- Bus from dispatcher down to 4 modules -->
+  <line x1="486" y1="246" x2="486" y2="262" stroke="#7F77DD" stroke-width="0.5" fill="none"/>
+  <line x1="121" y1="262" x2="559" y2="262" stroke="#7F77DD" stroke-width="0.5" fill="none"/>
+  <line x1="121" y1="262" x2="121" y2="273" class="arr" marker-end="url(#arrow)" stroke="#7F77DD"/>
+  <line x1="267" y1="262" x2="267" y2="273" class="arr" marker-end="url(#arrow)" stroke="#7F77DD"/>
+  <line x1="413" y1="262" x2="413" y2="273" class="arr" marker-end="url(#arrow)" stroke="#7F77DD"/>
+  <line x1="559" y1="262" x2="559" y2="273" class="arr" marker-end="url(#arrow)" stroke="#7F77DD"/>
+
+  <!-- Module: sheets/ -->
+  <g class="c-teal">
+    <rect x="56" y="275" width="130" height="85" rx="8" stroke-width="0.5"/>
+    <text class="th" x="121" y="305" text-anchor="middle" dominant-baseline="central">sheets/</text>
+    <text class="ts" x="121" y="325" text-anchor="middle" dominant-baseline="central">client · ops</text>
+    <text class="ts" x="121" y="343" text-anchor="middle" dominant-baseline="central">retry · audit</text>
+  </g>
+
+  <!-- Module: vision -->
+  <g class="c-coral">
+    <rect x="202" y="275" width="130" height="85" rx="8" stroke-width="0.5"/>
+    <text class="th" x="267" y="305" text-anchor="middle" dominant-baseline="central">vision.py</text>
+    <text class="ts" x="267" y="325" text-anchor="middle" dominant-baseline="central">Anthropic API</text>
+    <text class="ts" x="267" y="343" text-anchor="middle" dominant-baseline="central">PDF · photo</text>
+  </g>
+
+  <!-- Module: balance_app -->
+  <g class="c-amber">
+    <rect x="348" y="275" width="130" height="85" rx="8" stroke-width="0.5"/>
+    <text class="th" x="413" y="305" text-anchor="middle" dominant-baseline="central">balance_app</text>
+    <text class="ts" x="413" y="325" text-anchor="middle" dominant-baseline="central">multi-update</text>
+    <text class="ts" x="413" y="343" text-anchor="middle" dominant-baseline="central">holder-aware</text>
+  </g>
+
+  <!-- Module: estados_cuenta -->
+  <g class="c-amber">
+    <rect x="494" y="275" width="130" height="85" rx="8" stroke-width="0.5"/>
+    <text class="th" x="559" y="305" text-anchor="middle" dominant-baseline="central">estados_cuenta</text>
+    <text class="ts" x="559" y="325" text-anchor="middle" dominant-baseline="central">type-aware</text>
+    <text class="ts" x="559" y="343" text-anchor="middle" dominant-baseline="central">allow-set</text>
+  </g>
+
+  <!-- Arrows down to external services -->
+  <line x1="121" y1="360" x2="121" y2="418" class="arr" marker-end="url(#arrow)"/>
+  <line x1="267" y1="360" x2="267" y2="418" class="arr" marker-end="url(#arrow)"/>
+  <line x1="559" y1="360" x2="559" y2="418" class="arr" marker-end="url(#arrow)" stroke-dasharray="3 3"/>
+
+  <!-- EXTERNAL TIER -->
+  <g class="c-green">
+    <rect x="40" y="420" width="200" height="140" rx="12" stroke-width="0.5"/>
+    <text class="th" x="140" y="445" text-anchor="middle" dominant-baseline="central">Google Sheets</text>
+    <text class="ts" x="140" y="465" text-anchor="middle" dominant-baseline="central">Master workbook</text>
+    <text class="ts" x="140" y="485" text-anchor="middle" dominant-baseline="central">12 sheets · schema R2.3</text>
+    <text class="ts" x="140" y="505" text-anchor="middle" dominant-baseline="central">daily backup 23:00</text>
+    <text class="ts" x="140" y="525" text-anchor="middle" dominant-baseline="central">Apps Script · audit log</text>
+  </g>
+
+  <g class="c-coral">
+    <rect x="260" y="420" width="180" height="140" rx="12" stroke-width="0.5"/>
+    <text class="th" x="350" y="445" text-anchor="middle" dominant-baseline="central">Anthropic API</text>
+    <text class="ts" x="350" y="465" text-anchor="middle" dominant-baseline="central">Claude Sonnet 4.6</text>
+    <text class="ts" x="350" y="485" text-anchor="middle" dominant-baseline="central">Vision: balance + PDF</text>
+    <text class="ts" x="350" y="505" text-anchor="middle" dominant-baseline="central">structured parser</text>
+    <text class="ts" x="350" y="525" text-anchor="middle" dominant-baseline="central">JSON output</text>
+  </g>
+
+  <g class="c-gray">
+    <rect x="460" y="420" width="180" height="140" rx="12" stroke-width="0.5"/>
+    <text class="th" x="550" y="445" text-anchor="middle" dominant-baseline="central">GCP Secret Manager</text>
+    <text class="ts" x="550" y="465" text-anchor="middle" dominant-baseline="central">SA key · tokens</text>
+    <text class="ts" x="550" y="485" text-anchor="middle" dominant-baseline="central">6 rotatable secrets</text>
+    <text class="ts" x="550" y="505" text-anchor="middle" dominant-baseline="central">Cloud Build · CI/CD</text>
+    <text class="ts" x="550" y="525" text-anchor="middle" dominant-baseline="central">+ Drive backups</text>
+  </g>
+</svg>

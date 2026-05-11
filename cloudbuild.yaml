@@ -1,0 +1,57 @@
+# Cloud Build configuration for ATLAS Financiero
+# Build → push → deploy to Cloud Run with concurrency=1
+#
+# Required substitutions:
+#   _PROJECT_ID      — your GCP project
+#   _REGION          — Cloud Run region (e.g. us-central1)
+#   _SERVICE_NAME    — Cloud Run service name (e.g. atlas-bot)
+#   _RUNTIME_SA      — runtime service account email
+#
+# Required env vars on the service (set via console or gcloud):
+#   SHEETS_FILE_ID, TELEGRAM_BOT_TOKEN, ANTHROPIC_API_KEY,
+#   TELEGRAM_AUTHORIZED_USERS, ATLAS_BACKEND=sheets
+
+steps:
+  # 1. Build image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '--tag=gcr.io/$_PROJECT_ID/$_SERVICE_NAME:$SHORT_SHA'
+      - '--tag=gcr.io/$_PROJECT_ID/$_SERVICE_NAME:latest'
+      - '.'
+
+  # 2. Push image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '--all-tags', 'gcr.io/$_PROJECT_ID/$_SERVICE_NAME']
+
+  # 3. Deploy with no-traffic tag, then validate, then shift traffic
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - '$_SERVICE_NAME'
+      - '--image=gcr.io/$_PROJECT_ID/$_SERVICE_NAME:$SHORT_SHA'
+      - '--region=$_REGION'
+      - '--platform=managed'
+      - '--cpu=2'
+      - '--memory=2Gi'
+      - '--concurrency=1'
+      - '--max-instances=3'
+      - '--service-account=$_RUNTIME_SA'
+      - '--no-allow-unauthenticated'
+      - '--tag=candidate'
+      - '--no-traffic'
+      - '--update-secrets=TELEGRAM_BOT_TOKEN=telegram-bot-token:latest,ANTHROPIC_API_KEY=anthropic-api-key:latest'
+
+  # 4. Traffic shift (after manual smoke test if desired)
+  # Uncomment to auto-promote:
+  # - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  #   entrypoint: 'gcloud'
+  #   args: ['run', 'services', 'update-traffic', '$_SERVICE_NAME',
+  #          '--region=$_REGION', '--to-revisions=LATEST=100']
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: '900s'

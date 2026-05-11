@@ -1,0 +1,20 @@
+# ATLAS Financiero · production dependencies
+
+# Web framework
+Flask==3.0.3
+gunicorn==22.0.0
+
+# Telegram
+python-telegram-bot==21.4
+
+# Google APIs
+google-api-python-client==2.140.0
+google-auth==2.34.0
+google-auth-httplib2==0.2.0
+
+# Anthropic API (Vision)
+anthropic==0.34.2
+
+# Utilities
+python-dotenv==1.0.1
+tenacity==9.0.0

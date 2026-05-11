@@ -1,0 +1,17 @@
+## ATLAS Financiero — demo data
+##
+## This CSV is a flat dump of the 04_DEUDAS sheet structure with
+## **dummy values** for seeding a fresh installation. Replace with your
+## own real debts after running through the schema in ARCHITECTURE.md.
+##
+## All names, amounts, and account numbers in this file are fictional.
+##
+id,acreedor,producto,cuotas_pagadas,tipo,moneda,titular,saldo,auto_debito,tasa,cuota_fija,fecha_corte,fecha_pago,numero_producto,notas
+1,DemoBank,Visa Classic,0,TC,DOP,Holder A,5000.00,NO,0.36,,2026-05-20,2026-06-12,XXXX-XXXX-XXXX-0001,Demo credit card 1
+2,DemoBank,Visa Platinum,0,TC,DOP,Holder A,12500.00,NO,0.30,,2026-05-21,2026-06-13,XXXX-XXXX-XXXX-0002,Demo credit card 2
+3,DemoBank,Visa Platinum USD,0,TC,USD,Holder A,250.00,NO,0.24,,2026-05-21,2026-06-13,XXXX-XXXX-XXXX-0003,Demo USD revolving
+4,SecondBank,Mastercard Gold,0,TC,DOP,Holder B,8200.00,NO,0.32,,2026-05-10,2026-06-02,XXXX-XXXX-XXXX-0004,Demo card holder B
+5,ThirdBank,Línea Personal,0,LINEA,DOP,Holder A,15000.00,NO,0.28,,,2026-06-05,XXXX-XXXX-XXXX-0005,Demo line of credit
+6,DemoBank,Préstamo Consumo,12,PRESTAMO,DOP,Holder A,75000.00,SI,0.18,3500.00,,2026-06-25,XXXX-XXXX-XXXX-0006,Demo payroll loan
+7,DemoBank,Préstamo Auto,36,PRESTAMO,DOP,Holder B,120000.00,NO,0.15,5200.00,,2026-06-15,XXXX-XXXX-XXXX-0007,Demo car loan
+8,FourthBank,Préstamo Personal,6,PRESTAMO,DOP,Holder A,45000.00,NO,0.22,2100.00,,2026-06-20,XXXX-XXXX-XXXX-0008,Demo consumer loan

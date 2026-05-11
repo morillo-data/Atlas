@@ -1,0 +1,104 @@
+# ============================================================
+# ATLAS Financiero · .gitignore
+# Hardened version — assumes worst case
+# ============================================================
+
+# --- Secrets & env (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.json.local
+*-sa-key.json
+*-sa-*.json
+sa-*.json
+credentials*.json
+service-account-*.json
+*.pem
+*.key
+
+# --- Telegram / API tokens ---
+token.txt
+bot_token*
+*.token
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# --- Virtual envs ---
+.venv/
+venv/
+env/
+.python-version
+
+# --- Logs & runtime ---
+logs/
+*.log
+inbox/
+processed/
+*.tmp
+*.swp
+~$*
+
+# --- Editor / OS ---
+.DS_Store
+.idea/
+.vscode/
+*.sublime-*
+Thumbs.db
+
+# --- Backups & local artifacts (DATA, NEVER COMMIT) ---
+_archive/
+_backups/
+backups/*.xlsx
+backups/*.csv
+backups/*.json
+*.backup-*
+*.local-backup-*
+*_report_*.json
+
+# --- Real financial data files ---
+# NEVER commit anything that looks like a real dataset.
+# Demo data lives in data/demo/ and is the ONLY data file in this repo.
+FINANZAS_MASTER.xlsx
+FINANZAS_MASTER_*.xlsx
+*_real.xlsx
+*_real.csv
+check*.xlsx
+cleanup_*.xlsx
+fase1_*.xlsx
+fix_*.xlsx
+diag_*.xlsx
+
+# --- Photos / scans of statements ---
+# These often contain account numbers, names, signatures.
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.heif
+!docs/**/*.png
+!docs/**/*.svg
+
+# --- Coverage / test artifacts ---
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# --- Local notes / scratch ---
+NOTES.md
+TODO.local.md
+scratch/
+sandbox/
